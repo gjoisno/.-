@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Интерактивная карта мира</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!--
+    Подключаем стили Leaflet (карта).
+    Файл лежит на CDN, поэтому важно, чтобы был интернет.
+  -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <!-- Наши пользовательские стили -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!--
+    Основной контейнер приложения: слева карта, справа панель информации
+  -->
+  <div class="app">
+    <!-- Контейнер для карты Leaflet -->
+    <div id="map" class="map"></div>
+
+    <!-- Правая информационная панель -->
+    <div class="panel">
+      <h2>Интерактивная карта мира</h2>
+
+      <!-- Блок с информацией о выбранной стране -->
+      <div class="info-block">
+        <div class="label">Выбранная страна:</div>
+        <div id="country-title" class="country-title">Ничего не выбрано</div>
+        <div id="country-subtitle" class="country-subtitle"></div>
+        <div id="country-status" class="country-status"></div>
+        <!-- Здесь будет текст с деталями (столица, население и т.д.) -->
+        <div id="country-details" class="country-details"></div>
+      </div>
+
+      <hr />
+
+      <!-- Легенда цветов на карте -->
+      <div class="legend">
+        <div><span class="legend-box active"></span> Активные страны</div>
+        <div><span class="legend-box normal"></span> Остальные страны</div>
+      </div>
+
+      <div class="hint">
+        Нажмите по стране на карте, чтобы увидеть информацию.<br />
+        Активные страны подсвечены ярче.
+      </div>
+    </div>
+  </div>
+
+  <!-- Подключаем скрипт Leaflet (логика карты) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Наш основной скрипт приложения -->
+  <script src="script.js"></script>
+</body>
+</html>
